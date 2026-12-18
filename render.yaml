@@ -1,0 +1,36 @@
+databases:
+  - name: robux-store-db
+    plan: free
+    region: singapore
+    databaseName: robux_store
+    user: robux_store
+
+services:
+  - type: web
+    name: robux-store
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install && npm run build
+    startCommand: npm run start:render
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22
+      - key: DATABASE_URL
+        fromDatabase:
+          name: robux-store-db
+          property: connectionString
+      - key: SHOULDCARE_BASE_URL
+        value: https://shopshouldcare.com/api/v1
+      - key: SHOULDCARE_API_KEY
+        sync: false
+      - key: SHOULDCARE_WEBHOOK_SECRET
+        sync: false
+      - key: SHOULDCARE_WEBHOOK_ENABLED
+        value: "false"
+      - key: ROBUX_SALES_ENABLED
+        value: "false"
